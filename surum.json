@@ -1,17 +1,17 @@
 {
- "surum": "1.2.26359.1503",
+ "surum": "1.2.26359.1534",
  "dosyalar": {
   "windows": {
-   "bayt": 241995503,
-   "sha256": "2dec265a9c8245d2c314fac461f5d88469d874ba1bc4bff5762cbbe17128ea0f"
+   "bayt": 241996385,
+   "sha256": "43fa23908206b56279f8b4c2d67ce95cfe6d45eb5124f5d6c7b375e3fc34502e"
   },
   "android": {
    "bayt": 33305273,
-   "sha256": "c74e1ab4211b97bc5018b4da1bd723bc59fa883a0d515e1886281361f17a398b"
+   "sha256": "7384bb27114360b1638a03cfc96d0ebc8abe020bac838c5499f51777f6be5987"
   },
   "html": {
-   "bayt": 44759061,
-   "sha256": "ce2dca1a195abaa6d880fc143ecbcc70f12d7c1a117aee6ef645332cb47b0a8f"
+   "bayt": 44761338,
+   "sha256": "c30443d01ec87870d48fadf3c1f1299bd9b6c6f88e4a0369c2aa3d4bfc710f71"
   }
  }
 }
