@@ -2,11 +2,11 @@
 
 Türkiye'nin altı köşesinde silahlı araçlarla dövüş. Tek başına, aynı ekranda altı kişi ya da online odada on iki kişiye kadar, iki, üç ya da dört takımla.
 
-Puan biriktir, mağazadan zırh, motor ve silah al, atölyede kendi aracını kur, Takım Ligi'nde kademe atla. Kayıt yalnız kendi cihazında durur.
+Puan biriktir, mağazadan zırh, motor ve silah al, atölyede kendi aracını kur, Takım Ligi'nde kademe atla. Adını bir kez yaz: maçların adına yazılır, aynı ekranda ya da online oynadıklarınla skor sıralamasında yarışırsın. Maç sırasında klavyede Tab, kolda Share, telefonda üstteki kürsü düğmesi canlı skor tablosunu açar. Kayıt yalnız kendi cihazında durur; adını online odada aynı odadakiler görür.
 
 ![Oyundan bir görüntü](kapak.webp)
 
-**[Tarayıcıda oyna](https://akinerdem.github.io/Sekiz-Silindir/)** (ilk açılışta yaklaşık 45 MB iner)
+**[Tarayıcıda oyna](https://akinerdem.github.io/Sekiz-Silindir/)** (ilk açılışta yaklaşık 32 MB iner, sonra cihazından açılır)
 
 | Sürüm | Dosya |
 |---|---|

@@ -26,7 +26,7 @@ jobs:
           mkdir ../c
           cat paket/Sekiz-Silindir-Kurulum.exe.* > ../c/Sekiz-Silindir-Kurulum.exe
           cp paket/Sekiz-Silindir.apk ../c/
-          cp index.html ../c/Sekiz-Silindir.html
+          cp paket/Sekiz-Silindir.html ../c/
           cd ../c
           for c in windows:Sekiz-Silindir-Kurulum.exe android:Sekiz-Silindir.apk html:Sekiz-Silindir.html; do
             jq -re --arg i "${c%%:*}" --arg d "${c#*:}" '.dosyalar[$i].sha256 + "  " + $d' ../d/surum.json
