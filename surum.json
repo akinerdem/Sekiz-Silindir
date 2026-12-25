@@ -1,0 +1,17 @@
+{
+ "surum": "1.2.26359.1503",
+ "dosyalar": {
+  "windows": {
+   "bayt": 241995503,
+   "sha256": "2dec265a9c8245d2c314fac461f5d88469d874ba1bc4bff5762cbbe17128ea0f"
+  },
+  "android": {
+   "bayt": 33305273,
+   "sha256": "c74e1ab4211b97bc5018b4da1bd723bc59fa883a0d515e1886281361f17a398b"
+  },
+  "html": {
+   "bayt": 44759061,
+   "sha256": "ce2dca1a195abaa6d880fc143ecbcc70f12d7c1a117aee6ef645332cb47b0a8f"
+  }
+ }
+}

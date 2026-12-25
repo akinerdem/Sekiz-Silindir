@@ -1,0 +1,40 @@
+# Parça parça yüklenen kurulum dosyasını birleştirir, özetini denetler ve indirme sayfasına koyar.
+# Dışarıdan eylem (uses:) kullanmaz: yalnız GitHub'ın kendi makinesindeki git, sha256sum ve gh çalışır.
+name: Surumu yayinla
+on:
+  push:
+    branches: [main]
+    paths: [surum.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: surum
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Dosyalari al
+        run: gh repo clone "$GH_REPO" d -- --quiet --depth 1 --branch main      # gh kendi geçici iznini kullanır, depo gizliyken de çalışır
+      - name: Birlestir ve denetle
+        working-directory: d
+        run: |
+          set -euo pipefail
+          mkdir ../c
+          cat paket/Sekiz-Silindir-Kurulum.exe.* > ../c/Sekiz-Silindir-Kurulum.exe
+          cp paket/Sekiz-Silindir.apk ../c/
+          cp index.html ../c/Sekiz-Silindir.html
+          cd ../c
+          for c in windows:Sekiz-Silindir-Kurulum.exe android:Sekiz-Silindir.apk html:Sekiz-Silindir.html; do
+            jq -re --arg i "${c%%:*}" --arg d "${c#*:}" '.dosyalar[$i].sha256 + "  " + $d' ../d/surum.json
+          done | tee ozetler.txt
+          sha256sum --check --strict ozetler.txt
+      - name: Yayinla
+        run: |
+          set -euo pipefail
+          V="v$(jq -re '.surum | select(test("^[0-9]+([.][0-9]+){1,3}$"))' d/surum.json)"
+          if gh release view "$V" >/dev/null 2>&1; then echo "$V zaten yayinda"; exit 0; fi
+          gh release create "$V" c/Sekiz-Silindir-Kurulum.exe c/Sekiz-Silindir.apk c/Sekiz-Silindir.html c/ozetler.txt --target main --latest --title "Sekiz Silindir ${V#v}" --notes "Windows: Sekiz-Silindir-Kurulum.exe. Android: Sekiz-Silindir.apk. Mac, Linux ve oteki bilgisayarlar: Sekiz-Silindir.html. Dosya ozetleri ozetler.txt icinde."
