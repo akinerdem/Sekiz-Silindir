@@ -1,6 +1,8 @@
 # Sekiz Silindir
 
-Türkiye'nin altı köşesinde silahlı araçlarla dövüş. Tek başına, aynı ekranda dört kişi ya da online odada altı kişiye kadar.
+Türkiye'nin altı köşesinde silahlı araçlarla dövüş. Tek başına, aynı ekranda altı kişi ya da online odada on iki kişiye kadar, iki, üç ya da dört takımla.
+
+Puan biriktir, mağazadan zırh, motor ve silah al, atölyede kendi aracını kur, Takım Ligi'nde kademe atla. Kayıt yalnız kendi cihazında durur.
 
 ![Oyundan bir görüntü](kapak.webp)
 
@@ -14,6 +16,7 @@ Türkiye'nin altı köşesinde silahlı araçlarla dövüş. Tek başına, aynı
 
 - Kurulum yönetici izni istemez, yalnız senin hesabına kurulur. İmzasız olduğu için Windows ilk açılışta uyarır: "Ek bilgi", sonra "Yine de çalıştır".
 - Dosyaların SHA-256 özetleri `surum.json` içindedir.
+- Online odada herkes oyunu kendi cihazında açıp "Koda Katıl" derse maç kendi ekranında çizilir. Yalnız bağlantıyı açan davetli görüntüyle oynar (en çok beş kişi). Herkesin oyunu aynı sürüm olmalı.
 - Online odada davetliler odayı kurana doğrudan bağlanır, bu yüzden odadakiler teknik olarak birbirinin IP adresini görebilir. Kodu yalnız tanıdığın kişilere ver.
 
 `paket/` klasöründeki parçalar, GitHub'ın dosya sınırı (100 MB) yüzünden bölünmüş kurulum dosyasıdır; indirme sayfasına birleştirilip denetlenerek konur.
