@@ -16,7 +16,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #yukleme button:focus-visible,#yukleme a:focus-visible{outline:3px solid #e9dfcb;outline-offset:3px}
 #yukyol{height:6px;margin:6px 0 2px;background:#e9dfcb;transform:scaleX(0);transform-origin:0 50%;transition:transform .18s linear}
 </style>
-<link rel="preload" href="oyun/oyun.js?v=cda45b71627d" as="script">
+<link rel="preload" href="oyun/oyun.js?v=cc307b202617" as="script">
 </head>
 <body>
 <canvas id="dunya"></canvas>
@@ -30,7 +30,7 @@ for (const e of d.querySelectorAll('[data-logo]')) e.innerHTML = `<img src="${L}
 
 </script>
 <script>
-globalThis.SS_WEB = {"surum": "cda45b71627d", "boy": 33392333};
+globalThis.SS_WEB = {"surum": "cc307b202617", "boy": 33392333};
 /* Web sürümünün yükleyicisi (paketle.py web bunu index.html'ye gömer). Sayfa küçüktür, hemen görünür; resim, ses, harita ve film tek ikili dosyadan iner.
    Neden: 45 MB'lık tek HTML'yi Kaspersky tarama bitene kadar tutuyordu (ölçüm: son 0,1 MB için 31 sn), oyuncu donmuş bir çubuk görüyordu.
    veri.bin = gzip( 4 bayt başlık boyu + JSON {surum, L:[[ad, tür, boy]]} + dosyalar ). gzip'in kendi denetimi bozuk inişi yakalar. */

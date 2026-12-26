@@ -1,4 +1,5 @@
-globalThis.SS_KOD = "cda45b71627d";
+globalThis.SS_KOD = "cc307b202617";
+(globalThis.SS = globalThis.SS || {}).SURUM = "1.5.26360.0124";
 ;/* Sekiz Silindir · çekirdek: matematik, malzeme tablosu, örgü (mesh) kurucu, olay yolu.
    DOM'a yükleme anında dokunmaz; Node'da da çalışır. Bütün dosyalar klasik <script> ile yüklenir. */
 (function (G) {
@@ -6960,7 +6961,7 @@ function kur({ oyun, girdi, ses, tuval, hud }) {
     Object.assign(q, { tam: false, icinde: false, hazir: false, sira: 0, siraAn: 0, yolla: m => q.bilgi(m), anlik: T => { if (du.readyState === 'open' && du.bufferedAmount < 48000) du.send(T); } });
     q.bilgi = m => { if (q.b.readyState === 'open') q.b.send(JSON.stringify(m)); }; q.kol = sanalKol(no, q.ad, q.bilgi); g.onmessage = e => { const u = new Uint8Array(e.data); if (u.length !== 11) return q.kol.al(e.data); const s = u[0] | u[1] << 8; if ((s - q.sira & 65535) > 32768) return; q.sira = s; q.siraAn = performance.now(); q.kol.al(u.slice(2)); }; g.onclose = () => cikar(no); konuk.set(no, q); haber();
     const v = t.captureStream(60).getVideoTracks()[0]; v.contentHint = 'motion'; const yol = pc.addTrack(v), s = ses.akis && ses.akis(), sesYol = s ? pc.addTrack(s) : null;
-    q.b.onmessage = e => { let m; try { if (typeof e.data !== 'string' || e.data.length > 20000) return; m = JSON.parse(e.data); } catch { return; } if (m.t === 'hazir') q.hazir = true; else if (m.t === 'tam' && !q.tam && yayin) { if (m.s !== SS.Ayna.parmak()) { q.bilgi({ t: 'tam', ok: false }); return; } q.kariyer = SS.Kariyer ? SS.Kariyer.uzakAl(no, m.k) : null; q.tam = true; yol.replaceTrack(null).catch(() => { }); if (sesYol) sesYol.replaceTrack(null).catch(() => { }); v.stop(); q.bilgi({ t: 'tam', ok: true }); haber(); } };
+    q.b.onmessage = e => { let m; try { if (typeof e.data !== 'string' || e.data.length > 20000) return; m = JSON.parse(e.data); } catch { return; } if (m.t === 'hazir') q.hazir = true; else if (m.t === 'dok') q.dokunur = m.v === true; else if (m.t === 'tam' && !q.tam && yayin) { if (m.s !== SS.Ayna.parmak()) { q.bilgi({ t: 'tam', ok: false }); return; } q.kariyer = SS.Kariyer ? SS.Kariyer.uzakAl(no, m.k) : null; q.tam = true; yol.replaceTrack(null).catch(() => { }); if (sesYol) sesYol.replaceTrack(null).catch(() => { }); v.stop(); q.bilgi({ t: 'tam', ok: true }); haber(); } };
     pc.onconnectionstatechange = () => { const d = pc.connectionState; if (d === 'connected' && !q.bagli) { q.bagli = true; setTimeout(() => { if (konuk.get(no) === q && !q.tam && [...konuk.values()].filter(x => x.bagli && !x.tam).length > GORUNTULU) { q.bilgi({ t: 'kapandi', n: 'Görüntüyle katılanların yeri doldu. Oyunun kendisini açıp kodu girersen katılabilirsin.' }); setTimeout(() => cikar(no), 400); } }, 6000); SS.Girdi.EK.push(q.kol.oku); haber(); const p = yol.getParameters(); if (p.encodings && p.encodings[0]) { p.encodings[0].maxBitrate = 7e6; p.degradationPreference = 'balanced'; yol.setParameters(p).catch(() => { }); } } else if (d === 'failed' || d === 'closed') cikar(no); };
     await pc.setLocalDescription(await pc.createOffer()); await toplandi(pc); if (konuk.get(no) === q) await yolla(no, { t: 'teklif', sdp: pc.localDescription.sdp });
     setTimeout(() => { if (konuk.get(no) === q && !q.bagli) cikar(no); }, 25000);
@@ -6990,7 +6991,7 @@ function kur({ oyun, girdi, ses, tuval, hud }) {
   oyun.beklenen = () => oyun.ayna ? !oyun.ayna.say : performance.now() - bekleSaat < 25000 && icerde().some(q => !q.hazir);      // haritayı açması süren davetli beklenir
   SS.olay.dinle('mac_bitti', () => { const s = oyun.sonuc; if (!yayin || !yayin.acik || oyun.ayna || !s) return; yayin.son({ t: 'son', s: { baslik: s.baslik, alt: s.alt, kazandi: !!s.kazandi, takim: s.takim ?? null, madalya: s.madalya, satirlar: s.satirlar, mod: s.mod, sure: s.sure, lig: s.lig, biz: s.biz, rakip: s.rakip, arac: oyun.kazananArac && oyun.kazananArac.id } }); });
   const tamAl = id => { const q = yuvaNo(id); return q && q.tam ? q : null; };
-  return Object.defineProperties(O, Object.getOwnPropertyDescriptors({ varMi: no => { const q = konuk.get(no); return !!(q && q.bagli && q.tam); }, tam: id => { const q = tamAl(id); return q ? q.no : 0; }, kariyer: id => { const q = tamAl(id); return q ? q.kariyer : null; }, macBasladi(kisa) { for (const q of konuk.values()) q.hazir = q.icinde = false; bekleSaat = performance.now(); if (yayin) yayin.basla({ kisa }); }, sayimBasladi() { if (yayin && yayin.acik) yayin.son({ t: 'say' }); }, ac, kapat, kare, at: no => { const q = konuk.get(no); if (q) { q.bilgi({ t: 'kapandi' }); cikar(no); } }, uzak: id => !!yuvaNo(id), adi: id => { const q = yuvaNo(id); return q ? q.adi : ''; }, get kod() { return kod; }, get durum() { return durum; }, get hata() { return hata; }, get link() { return kod ? davetAdresi(kod) : ''; }, get liste() { return [...konuk.values()].map(q => ({ no: q.no, ad: q.ad, bagli: q.bagli, tam: q.tam })); } }));
+  return Object.defineProperties(O, Object.getOwnPropertyDescriptors({ varMi: no => { const q = konuk.get(no); return !!(q && q.bagli && q.tam); }, tam: id => { const q = tamAl(id); return q ? q.no : 0; }, kariyer: id => { const q = tamAl(id); return q ? q.kariyer : null; }, macBasladi(kisa) { for (const q of konuk.values()) q.hazir = q.icinde = false; bekleSaat = performance.now(); if (yayin) yayin.basla({ kisa }); }, sayimBasladi() { if (yayin && yayin.acik) yayin.son({ t: 'say' }); }, ac, kapat, kare, at: no => { const q = konuk.get(no); if (q) { q.bilgi({ t: 'kapandi' }); cikar(no); } }, uzak: id => !!yuvaNo(id), dokunur: id => { const q = yuvaNo(id); return !!(q && !q.tam && q.dokunur); }, adi: id => { const q = yuvaNo(id); return q ? q.adi : ''; }, get kod() { return kod; }, get durum() { return durum; }, get hata() { return hata; }, get link() { return kod ? davetAdresi(kod) : ''; }, get liste() { return [...konuk.values()].map(q => ({ no: q.no, ad: q.ad, bagli: q.bagli, tam: q.tam })); } }));
 }
 
 /* ---------- katılan taraf ---------- */
@@ -7008,7 +7009,7 @@ const CSS = `
 function konukOl({ kod, ad = '', oyun = null, bitti = () => { } }) {                               // oyun verilirse maç bu cihazda çizilir
   if (!document.getElementById('ss-konuk-css')) { const s = document.createElement('style'); s.id = 'ss-konuk-css'; s.textContent = CSS; document.head.append(s); }
   const el = document.createElement('div'); el.className = 'ss-konuk orta'; el.innerHTML = '<video playsinline autoplay></video><div class="lobi"></div><div class="yon" hidden><button data-b="12" aria-label="Yukarı">▲</button><button data-b="13" aria-label="Aşağı">▼</button><button data-b="14" aria-label="Sol">◀</button><button data-b="15" aria-label="Sağ">▶</button><button data-b="0">Onay</button><button data-b="1">Geri</button></div><div class="durum" aria-live="polite"></div><button class="cik">Ayrıl</button>'; document.body.append(el);
-  const video = el.querySelector('video'), yazi = el.querySelector('.durum'), yon = el.querySelector('.yon'), T = SS.Girdi.TUS, DK = SS.Dokunmatik; let pc = null, kanal = null, no = 0, k = '', acik = true, son = null, dir = 0, sonT = 0, sonGiden = '', sonSaat = 0, kopuk = 0;
+  const video = el.querySelector('video'), yazi = el.querySelector('.durum'), yon = el.querySelector('.yon'), T = SS.Girdi.TUS, DK = SS.Dokunmatik; let pc = null, kanal = null, no = 0, k = '', acik = true, son = null, dir = 0, sonT = 0, sonGiden = '', sonSaat = 0, kopuk = 0, sonDok = null;
   const basili = new Set(), tut = new Array(17).fill(0), b = new Array(17).fill(0), a = [0, 0, 0, 0], soyle = (m, orta) => { yazi.innerHTML = m; el.classList.toggle('orta', !!orta); }, dokunur = () => !!(DK && DK.varMi), duz = s => String(s).replace(/[<>&]/g, '');
   /* tam oyunla katılan: maç bilgileri sırayla işlenir, harita açılırken gelenler bekletilir */
   const lobi = el.querySelector('.lobi'), GON = Array.from({ length: 256 }, () => ({ s: -1, t: 0 })); let tam = false, bilgiK = null, sira = 0, kur = 0, bekleyen = null, eskiAyar = null, hazirGitti = false, secili = 'k1'; const macta = () => !!(oyun && oyun.ayna);
@@ -7039,9 +7040,11 @@ function konukOl({ kod, ad = '', oyun = null, bitti = () => { } }) {            
     for (const p of L) if (p && p.connected !== false) { p.buttons.forEach((q, i) => { if (i < 17) ac(i, i === 6 || i === 7 ? q.value : q.pressed ? 1 : 0); }); for (let i = 0; i < 4; i++) if (Math.abs(p.axes[i] || 0) > Math.abs(a[i])) a[i] = p.axes[i]; }
     for (let i = 0; i < 17; i++) if (i !== 6 && i !== 7) { if (b[i] > .5 && !(tut[i] > t)) tut[i] = Math.max(tut[i], t + 90); else if (tut[i] > t) b[i] = 1; }       // kısa basış birkaç pakette tekrarlanır, biri yolda kaybolsa da ulaşır
   }
+  const katman = yer => { const q = document.getElementById('dokun'); if (q && q.parentNode !== yer) yer.append(q); };      // görüntüyle oynarken düğmeler videonun önünde, bu katmanın içinde durur; çıkınca sayfaya döner
   function don(t) {
     if (!acik) return; requestAnimationFrame(don); const mac = macta() && !bekleyen; if (mac) { if (oyun.oyuncular[0]) oyun.oyuncular[0].cihaz = cihaz(); if (!hazirGitti && oyun.durum === 'giris' && oyun.girisTamam()) { hazirGitti = true; de({ t: 'hazir' }); } } const dt = Math.min(.05, (t - sonT) / 1000 || .016); sonT = t; topla(performance.now(), dt); const ben = !!(son && son.ben && son.a), d = son ? son.d : '';
-    if (DK && !mac) { if (!DK.yuva && !tam) DK.yuvaVer('uzak'); DK.guncelle({ durum: d, mod: son ? son.mod : '', oyuncular: ben ? [{ cihaz: DK.yuva, arac: son.a }] : [] }, ben && d !== 'duraklat' ? 'oyun' : 'menu'); } yon.hidden = mac || !(dokunur() && kanal && !(ben && d !== 'duraklat'));
+    if (sonDok !== dokunur() && bilgiK && bilgiK.readyState === 'open') { sonDok = dokunur(); de({ t: 'dok', v: sonDok }); }                                    // kuran, telefondaki davetlinin göstergelerini düğmelerin altına koymaz
+    if (DK && !mac) { if (!DK.yuva && !tam) DK.yuvaVer('uzak'); DK.guncelle({ durum: d, mod: son ? son.mod : '', oyuncular: ben ? [{ cihaz: DK.yuva, arac: son.a }] : [] }, ben && d !== 'duraklat' ? 'oyun' : 'menu'); if (!tam) katman(el); } yon.hidden = mac || !(dokunur() && kanal && !(ben && d !== 'duraklat'));
     if (kanal && kanal.readyState === 'open') { const p = paketle(b, a), s = p.join(); if (s !== sonGiden || t - sonSaat > 45) { sonGiden = s; sonSaat = t; if (tam) { sira = sira + 1 & 65535; const u = new Uint8Array(11); u[0] = sira; u[1] = sira >> 8; u.set(p, 2); const g = GON[sira & 255]; g.s = sira; g.t = performance.now(); kanal.send(u); } else kanal.send(p); } }
   }
   const yaz = m => {
@@ -7053,12 +7056,12 @@ function konukOl({ kod, ad = '', oyun = null, bitti = () => { } }) {            
     if (m.t === 'kapandi') return bitir('Oda kapandı.'); if (m.t === 'dolu' && !pc) return bitir('Oda dolu.'); if (m.t !== 'teklif' || pc) return; pc = yeniPc(); const akis = new MediaStream(); video.srcObject = akis;
     pc.ontrack = e => { akis.addTrack(e.track); try { e.receiver.playoutDelayHint = 0; e.receiver.jitterBufferTarget = 0; } catch { /* eski tarayıcı */ } video.play().catch(() => { video.muted = true; video.play().catch(() => { }); }); };
     pc.ondatachannel = e => { if (e.channel.label === 'kol') { kanal = e.channel; return; } if (e.channel.label === 'durum') { e.channel.binaryType = 'arraybuffer'; e.channel.onmessage = q => { if (macta() && !bekleyen) oyun.ayna.anlikAl(q.data, performance.now()); }; return; }
-      if (oyun && SS.Ayna) { bilgiK = e.channel; const tanit = () => de({ t: 'tam', s: SS.Ayna.parmak(), k: SS.Kariyer ? SS.Kariyer.benim() : null }); if (bilgiK.readyState === 'open') tanit(); else bilgiK.onopen = tanit; }
-      e.channel.onmessage = q => { let m; try { m = JSON.parse(q.data); } catch { return; } if (m.t === 'tam') { tam = !!m.ok; el.classList.toggle('tam', tam); if (tam) { soyle(''); tamDurum({ d: 'menu' }); } if (son) tam ? tamDurum(son) : yaz(son); } else if (tam && m.t === 'basla') macAc(m); else if (tam && (m.t === 'p' || m.t === 'say' || m.t === 'son')) macIsle(m); else if (m.t === 'd') { son = m; if (tam) tamDurum(m); else yaz(m); } else if (m.t === 'kapandi') bitir(m.n || 'Oda kapandı.'); else if (m.t === 'tit') { const L = navigator.getGamepads ? [...navigator.getGamepads()] : []; for (const p of L) if (p && p.vibrationActuator && p.vibrationActuator.playEffect) p.vibrationActuator.playEffect('dual-rumble', { startDelay: 0, duration: m.ms, strongMagnitude: SS.kis(m.g), weakMagnitude: SS.kis(m.g * .7 + .1) }).catch(() => { }); if (dokunur() && m.g > .25 && navigator.vibrate) navigator.vibrate(Math.min(220, m.ms * m.g)); } }; };
+      bilgiK = e.channel; if (oyun && SS.Ayna) { const tanit = () => de({ t: 'tam', s: SS.Ayna.parmak(), k: SS.Kariyer ? SS.Kariyer.benim() : null }); if (bilgiK.readyState === 'open') tanit(); else bilgiK.onopen = tanit; }
+      e.channel.onmessage = q => { let m; try { m = JSON.parse(q.data); } catch { return; } if (m.t === 'tam') { tam = !!m.ok; el.classList.toggle('tam', tam); if (tam) { if (DK && DK.yuva === 'uzak') DK.yuvaVer(null); katman(document.body); soyle(''); tamDurum({ d: 'menu' }); } if (son) tam ? tamDurum(son) : yaz(son); } else if (tam && m.t === 'basla') macAc(m); else if (tam && (m.t === 'p' || m.t === 'say' || m.t === 'son')) macIsle(m); else if (m.t === 'd') { son = m; if (tam) tamDurum(m); else yaz(m); } else if (m.t === 'kapandi') bitir(m.n || 'Oda kapandı.'); else if (m.t === 'tit') { const L = navigator.getGamepads ? [...navigator.getGamepads()] : []; for (const p of L) if (p && p.vibrationActuator && p.vibrationActuator.playEffect) p.vibrationActuator.playEffect('dual-rumble', { startDelay: 0, duration: m.ms, strongMagnitude: SS.kis(m.g), weakMagnitude: SS.kis(m.g * .7 + .1) }).catch(() => { }); if (dokunur() && m.g > .25 && navigator.vibrate) navigator.vibrate(Math.min(220, m.ms * m.g)); } }; };
     pc.onconnectionstatechange = () => { const d = pc.connectionState; clearTimeout(kopuk); if (d === 'connected') { if (son && tam) soyle(''); if (!son) soyle('<b>Odadasın</b>Maçı kuran oyunu seçiyor.'); } else if (d === 'failed') bitir(son ? 'Bağlantı koptu.' : 'Bağlantı kurulamadı: iki ağ birbirini göremiyor. Aynı Wi-Fi’de ya da başka bir ağda deneyin.'); else if (d === 'disconnected') { soyle('Bağlantı zayıfladı, bekleniyor…', true); kopuk = setTimeout(() => bitir('Bağlantı koptu.'), 9000); } };
     await pc.setRemoteDescription({ type: 'offer', sdp: m.sdp }); await pc.setLocalDescription(await pc.createAnswer()); await toplandi(pc); if (acik) await sor('yolla', { kod, kim: no, k, m: { t: 'cevap', sdp: pc.localDescription.sdp } });
   }
-  function bitir(neden = '') { if (!acik) return; acik = false; clearTimeout(kopuk); removeEventListener('keydown', tus, true); removeEventListener('keyup', tus, true); removeEventListener('blur', bosalt); if (no) sor('kapat', { kod, kim: no, k }).catch(() => { }); try { if (pc) pc.close(); } catch { /* kapalı */ } if (DK) { DK.guncelle({ durum: '', oyuncular: [] }, 'menu'); if (DK.yuva === 'uzak') DK.yuvaVer(null); } if (oyun) macKapat(); el.remove(); bitti(neden); }
+  function bitir(neden = '') { if (!acik) return; acik = false; clearTimeout(kopuk); removeEventListener('keydown', tus, true); removeEventListener('keyup', tus, true); removeEventListener('blur', bosalt); if (no) sor('kapat', { kod, kim: no, k }).catch(() => { }); try { if (pc) pc.close(); } catch { /* kapalı */ } if (DK) { DK.guncelle({ durum: '', oyuncular: [] }, 'menu'); if (DK.yuva === 'uzak') DK.yuvaVer(null); } if (oyun) macKapat(); katman(document.body); el.remove(); bitti(neden); }
   el.querySelector('.cik').onclick = () => bitir(''); soyle('<b>' + duz(kod) + '</b>Odaya bağlanılıyor…', true);
   (async () => { try { if (!adres()) throw new Error('Online oda için oyunun site adresi henüz tanımlı değil.'); const j = await sor('katil', { kod, ad }); no = j.no; k = j.k; if (!acik) return sor('kapat', { kod, kim: no, k }).catch(() => { }); requestAnimationFrame(don); setTimeout(() => { if (acik && (!pc || pc.connectionState !== 'connected')) bitir('Bağlantı kurulamadı. Kodu ve ağınızı denetleyip yeniden deneyin.'); }, 28000); dinle(() => ({ kod, kim: no, k }), () => acik && !(pc && pc.connectionState === 'connected'), isle, e => { if (!pc || pc.connectionState !== 'connected') bitir(e.message); }); } catch (e) { bitir(e.message); } })();
   return { bitir, get durum() { return son; }, get bagli() { return !!(pc && pc.connectionState === 'connected'); }, video };
@@ -7332,6 +7335,30 @@ function kur({ el, ok, git, E, ui, sira, ligBasla, adAc }) {
 SS.Magaza = { kur, CSS, sayi };
 })(globalThis.SS = globalThis.SS || {});
 
+;/* Kurulu sürümde "yeni sürüm var": bakma, indirme, doğrulama ve kurma kabuğun işidir (Windows ../../windows/guncelle.js, Android Guncelleyici.java).
+   Sayfa adres ya da dosya adı veremez; yalnız durumu gösterir, "indir / kur / vazgeç" ve "maç sürüyor" der. Tarayıcıda köprü yoktur, hiçbir şey görünmez. */
+(SS => {
+const M = globalThis.masaustu && globalThis.masaustu.guncelleme, A = globalThis.SSKabuk, HAL = ['yok', 'var', 'iniyor', 'hazir', 'kuruluyor', 'hata'];
+const NEDEN = { baglanti: 'Bağlantı koptu', yer: 'Boş yer yetmiyor', dogrulama: 'İnen dosya bozuk, silindi', kurulum: 'Kurulamadı', yayin: 'Sürüm yayımlanıyor, birazdan dene' };
+let d = { d: 'yok', surum: '', bayt: 0, yuzde: 0, neden: '' }, dinleyen = null, macta = false;
+const al = v => { if (!v || !HAL.includes(v.d)) return; d = { d: v.d, surum: /^[\d.]{5,24}$/.test(v.surum) ? v.surum : '', bayt: v.bayt > 0 ? +v.bayt : 0, yuzde: Math.max(0, Math.min(100, v.yuzde | 0)), neden: /^[a-z]{0,12}$/.test(v.neden) ? v.neden : '' }; if (dinleyen) dinleyen(d); };
+const de = (is, v) => { try { if (M) M[is](v); else if (A) is === 'mac' ? A.mac(!!v) : A[is](); } catch (e) { console.error('güncelleme köprüsü: ' + e.message); } };
+if (M) { M.dinle(al); M.durum().then(al, () => { }); } else if (A) { globalThis.SS_gun = al; try { al(JSON.parse(A.durum())); } catch { /* köprü eski */ } }
+const mb = () => d.bayt ? ` · ${Math.round(d.bayt / 1e6)} MB` : '';
+SS.Guncelleme = {
+  get durum() { return d; }, dinle(f) { dinleyen = f; },
+  mac(v) { if (v !== macta) { macta = v; de('mac', v); } },                 // maçta indirme bekler
+  bas() { const is = { var: 'indir', hata: 'indir', iniyor: 'iptal', hazir: 'kur' }[d.d]; if (is) de(is); },
+  /* menüdeki düğme: [büyük yazı, küçük yazı] ya da gösterilecek bir şey yoksa null */
+  yazi() {
+    if (d.d === 'var') return d.neden === 'elle' ? ['Yeni sürüm var', d.surum + ' · indirme sayfasını aç'] : ['Yeni sürüm: Güncelle', d.surum + mb()];
+    if (d.d === 'iniyor') return [`İndiriliyor %${d.yuzde}`, 'Vazgeçmek için bas'];
+    if (d.d === 'hazir') return ['Güncellemeyi Kur', d.neden === 'izin' ? 'Açılan ekranda oyuna izin ver' : A ? 'Kurulunca oyun kapanır, yeniden aç' : 'Oyun kapanır, yenisi açılır'];
+    if (d.d === 'kuruluyor') return ['Kuruluyor…', A ? 'Oyun kapanınca yeniden aç' : d.surum]; if (d.d === 'hata') return ['Yeniden Dene', NEDEN[d.neden] || 'Güncelleme olmadı']; return null;
+  },
+};
+})(globalThis.SS = globalThis.SS || {});
+
 ;/* Sekiz Silindir · arayüz: menüler (DOM) ve oyun içi göstergeler (2D tuval).
    Görsel dil Türk karayolu levhaları: mavi yön tabelası, sarı ana yol baklavası, kırmızı halkalı hız levhası, plaka, kilometre taşı. */
 (function (SS) {
@@ -7373,10 +7400,11 @@ const AYARLAR = [
   { ad: 'altyazi', yazi: 'Altyazı boyutu', sec: [1, 1.25, 1.5], goster: v => v < 1.1 ? 'Normal' : v < 1.4 ? 'Büyük' : 'Çok büyük' }, { ad: 'dostAtesi', yazi: 'Dost ateşi', sec: [false, true], goster: acikKapali },
   { ad: 'akici', yazi: 'Otomatik akıcılık', sec: [false, true], goster: v => v ? 'Açık' : 'Kapalı' },
 ];
-const DEPO = 'sekizsilindir.ayar';
-const ayarOku = () => { try { const v = JSON.parse(localStorage.getItem(DEPO) || '{}'); for (const a of AYARLAR) { const d = v[a.ad]; if (a.aralik ? typeof d === 'number' && d >= 0 && d <= 1 : a.sec.includes(d)) { SS.ayar[a.ad] = d; if (a.ad === 'kalite') SS.kaliteSecili = true; } } } catch { /* depo kapalı: varsayılan */ } };
+const DEPO = 'sekizsilindir.ayar', AYAR_SURUM = 2;
+const ayarOku = () => { try { const v = JSON.parse(localStorage.getItem(DEPO) || '{}'); if (v.dokunSur && !(v._s >= 2)) { delete v.dokunSur; v._s = 2; localStorage.setItem(DEPO, JSON.stringify(v)); }      /* 1.2'nin varsayılanı yön tuşlarıydı ve her kayda yazılıyordu: bir kez çubuğa dönülür, sonra seçilen kalır */
+  for (const a of AYARLAR) { const d = v[a.ad]; if (a.aralik ? typeof d === 'number' && d >= 0 && d <= 1 : a.sec.includes(d)) { SS.ayar[a.ad] = d; if (a.ad === 'kalite') SS.kaliteSecili = true; } } } catch { /* depo kapalı: varsayılan */ } };
 SS.ayarOku = ayarOku;
-const ayarYaz = () => { try { const v = {}; for (const a of AYARLAR) v[a.ad] = SS.ayar[a.ad]; localStorage.setItem(DEPO, JSON.stringify(v)); } catch { /* depo kapalı */ } };
+const ayarYaz = () => { try { const v = { _s: AYAR_SURUM }; for (const a of AYARLAR) v[a.ad] = SS.ayar[a.ad]; localStorage.setItem(DEPO, JSON.stringify(v)); } catch { /* depo kapalı */ } };
 
 /* ---------- tuş işaretleri ---------- */
 const KOL_IS = { onay: 'carpi', nitro: 'carpi', geri: 'daire', joker: 'kare', x: 'kare', ozel: 'ucgen', y: 'ucgen' };
@@ -7406,6 +7434,7 @@ const CSS = `
 .ss-ad h1{font-size:calc(var(--b)*21);line-height:1.12;font-weight:700;letter-spacing:.005em}
 .ss-ad h1 span{display:flex;justify-content:space-between;align-items:center}
 .ss-yolno{font-size:calc(var(--b)*4.6);line-height:1;font-weight:600;background:var(--sari);color:var(--asfalt);padding:.32em .5em .24em;border-radius:.18em;white-space:nowrap}
+.ss-a .ss-gun{position:absolute;right:calc(var(--b)*8);top:calc(var(--b)*20.5);z-index:2;text-align:left;background:linear-gradient(90deg,var(--sari) var(--y,100%),#c9a24a var(--y,100%));color:var(--asfalt);border:calc(var(--b)*.4) solid var(--asfalt);border-radius:calc(var(--b)*.9);padding:calc(var(--b)*1.1) calc(var(--b)*2.2);font-weight:700;font-size:calc(var(--b)*3.4);line-height:1.1;box-shadow:0 calc(var(--b)*.5) calc(var(--b)*1.6) rgba(0,0,0,.45)}.ss-a .ss-gun[hidden]{display:none}.ss-gun small{display:block;font-weight:400;font-size:calc(var(--b)*2.2)}.ss-dok .ss-gun small{font-size:calc(var(--b)*2.8)}.ss-a .ss-gun.od{outline:calc(var(--b)*.6) solid #fff}.ss-surum{position:absolute;right:calc(var(--b)*8);bottom:calc(var(--b)*3);font-size:calc(var(--b)*2);color:var(--kirec);opacity:.75;text-shadow:0 1px 3px #000}
 .ss-liste{display:flex;flex-direction:column;gap:calc(var(--b)*1.3);align-items:flex-start}
 #ss-baslik .ss-liste{position:absolute;left:calc(var(--b)*8);top:calc(var(--b)*61);gap:calc(var(--b)*.9)}.ss-a #ss-baslik .ss-ok{font-size:calc(var(--b)*3.7);padding-top:calc(var(--b)*1.3);padding-bottom:calc(var(--b)*1.1)}#ss-baslik .ss-liste:has(>:nth-child(6)){display:grid;grid-template-columns:auto auto;gap:calc(var(--b)*.9) calc(var(--b)*2)}#ss-baslik .ss-ok small{display:block;font-size:calc(var(--b)*2.1);font-weight:400;line-height:1.2;padding-top:calc(var(--b)*.3)}
 .ss-a .ss-ok{background:var(--kirec);color:var(--asfalt);font-weight:600;font-size:calc(var(--b)*4);line-height:1;min-width:calc(var(--b)*46);padding:calc(var(--b)*1.9) calc(var(--b)*7) calc(var(--b)*1.6) calc(var(--b)*2.4);clip-path:polygon(0 0,calc(100% - var(--b)*3.6) 0,100% 50%,calc(100% - var(--b)*3.6) 100%,0 100%);transition:transform .14s cubic-bezier(.2,.7,.2,1)}
@@ -7540,7 +7569,7 @@ SS.Arayuz = {
     const ok = (is, yazi) => `<button class="ss-ok" data-od data-is="${is}">${yazi}</button>`;
     const ek = {
       baslik: el(`<section class="ss-ek" id="ss-baslik"><div class="ss-afis" aria-hidden="true"></div>${SS.LOGO ? `<div class="ss-ad logo"><h1 aria-label="Sekiz Silindir"><img class="ss-logo" src="${SS.LOGO.resim}" width="${SS.LOGO.g}" height="${SS.LOGO.y}" alt="" draggable="false"></h1></div>` : '<div class="ss-ad ss-tabela"><h1 aria-label="Sekiz Silindir"><span>SEKİZ<b class="ss-yolno">D 950</b></span><span>SİLİNDİR</span></h1></div>'}
-        <nav class="ss-liste"></nav>${SS.Kariyer ? '<button class="ss-adim" data-od data-is="adim"></button>' : ''}<div class="ss-tas"><b>BAĞLI KOL</b><strong>0</strong><small>en çok 4</small></div></section>`),
+        <nav class="ss-liste"></nav>${SS.Kariyer ? '<button class="ss-adim" data-od data-is="adim"></button>' : ''}${SS.Guncelleme ? '<button class="ss-gun" data-od data-is="gun" hidden></button>' : ''}${SS.SURUM ? `<small class="ss-surum">Sürüm ${E(SS.SURUM)}</small>` : ''}<div class="ss-tas"><b>BAĞLI KOL</b><strong>0</strong><small>en çok 4</small></div></section>`),
       garaj: el('<section class="ss-ek" id="ss-garaj"><div class="ss-mac ss-tabela"></div><div class="ss-kolonlar"></div></section>'),
       duraklat: el(`<section class="ss-ek" id="ss-duraklat"><div class="ss-orta ss-pano"><h2>Duraklatıldı</h2><nav class="ss-liste">${ok('devam', 'Devam')}${ok('yeniden', 'Yeniden Başla')}${ok('nasil', 'Nasıl Oynanır')}${ok('ayarlar', 'Ayarlar')}${ok('anamenu', 'Ana Menü')}</nav></div></section>`),
       ayarlar: el(`<section class="ss-ek" id="ss-ayarlar"><div class="ss-orta ss-pano"><h2>Ayarlar</h2><div class="ss-ayarlar">${AYARLAR.filter(a => !a.gizli).map(a => `<div class="ss-ayar" data-od data-ayar="${a.ad}" tabindex="0" role="group" aria-label="${a.yazi}"><span>${a.yazi}</span><div class="ss-deg">${git('ayar', -1, a.ad, a.yazi)}<span aria-live="polite"></span>${git('ayar', 1, a.ad, a.yazi)}</div></div>`).join('')}</div>${ok('geri', 'Tamam')}</div></section>`),
@@ -7572,6 +7601,7 @@ SS.Arayuz = {
     /* ---------- oyuncu adı ---------- */
     const KR = SS.Kariyer, adGir = ek.ad.querySelector('input'); let adYer = { i: 0, donus: 'baslik' };
     const uzakMi = k => !!(oda && oda.uzak(k.cihaz)), yerelNo = k => koltuklar.filter(q => q && !uzakMi(q)).indexOf(k), koltukAdi = k => !KR ? '' : uzakMi(k) ? oda.adi ? oda.adi(k.cihaz) : '' : KR.ad(yerelNo(k)), oyuncuAdi = k => koltukAdi(k) || 'Oyuncu ' + (k.koltuk + 1);
+    const GN = SS.Guncelleme, gunCiz = () => { const q = ek.baslik.querySelector('.ss-gun'), y = GN.yazi(); if (!y) { q.hidden = true; return; } q.innerHTML = `${E(y[0])}<small>${E(y[1])}</small>`; q.style.setProperty('--y', (GN.durum.d === 'iniyor' ? GN.durum.yuzde : 100) + '%'); q.hidden = false; }; if (GN) GN.dinle(() => gunCiz());
     function adimCiz() { if (!KR) return; const a = KR.ad(), p = ek.baslik.querySelector('.ss-adim'); p.classList.toggle('bos', !a); p.innerHTML = `<i>TR</i><span>${E(a || 'Adını yaz')}<small>${a ? E(KR.rutbe()) : 'Skorların bu adla yarışsın'}</small></span>`; for (const s of ['oda', 'koda']) ek[s].querySelector('[data-is="adim"]').textContent = a ? 'Adın: ' + a : 'Adını Yaz'; }
     function adAc(i, donus) {
       adYer = { i, donus }; ekran('ad'); adGir.value = KR.ad(i); const dk = !!(SS.Dokunmatik && SS.Dokunmatik.varMi); adGir.inputMode = dk ? 'none' : 'text';      // telefonda sistem klavyesi ekranı kaplar, harfler aşağıda
@@ -7611,7 +7641,7 @@ SS.Arayuz = {
       if (ad === 'garaj' && eski !== 'garaj') { garajSaat = .6; yazilan.fill(''); }
       for (const k in ek) ek[k].hidden = k !== ad; simdi = ad; odakla(null); kutuBellek = null;
       if (ad === 'baslik') { const h = eski === 'harita' || eski === 'oda' || eski === 'koda' || mgMi(eski) && grup !== 'ana'; menuCiz(h ? grup : 'ana', h ? eski === 'harita' ? sonIs : eski : ''); }
-      if (ad === 'baslik' || ad === 'oda' || ad === 'koda') adimCiz();
+      if (ad === 'baslik' || ad === 'oda' || ad === 'koda') adimCiz(); if (ad === 'baslik' && GN) gunCiz();
       if (ad === 'harita') HS.ciz(mac.harita, haritaCihaz, mac.kip === 'gorev'); else if (mgMi(ad)) { mac.lig = null; odakla(MG.ac(ad)); } else if (ek[ad] && ad !== 'garaj' && ad !== 'yukleme') { const donus = (eski === 'ayarlar' || eski === 'nasil') && ek[ad].querySelector(`[data-is="${eski}"]`); odakla(donus || ad === 'baslik' && od || odaklar()[0]); }
       kilit = ad === 'sonuc' ? .8 : ad === 'duraklat' ? .05 : 0;              // duraklatan basış aynı karede devam ettirmesin
       if (ad === 'sonuc') sonucYaz(veri || {});
@@ -7815,6 +7845,7 @@ SS.Arayuz = {
       if (is === 'hane') { ui('gezin'); if (haneNo < 5) haneOd(haneNo + 1); else odakla(ek.koda.querySelector('[data-is="kodkatil"]')); return; } if (is === 'kodkatil') { ui('onay'); kodaKatil(); return; } if (is === 'odakapat') { ui('geri'); oda.kapat(); ekran('baslik'); return; }
       if (is === 'oda') { ui('onay'); ekran('oda'); odaCiz(); if (oda.durum === 'koptu') oda.kapat(); oda.ac(); return; } if (is === 'koda') { ui('onay'); odaNot('koda', SS.Oda.adres() ? '' : 'Online oda için oyunun site adresi henüz tanımlı değil.'); haneCiz(); ekran('koda'); return; }
       if (is === 'harf') { adHarf(od.dataset.r); return; } if (is === 'adsec') { adGir.value = od.dataset.r; adBitti(true); return; } if (is === 'adyaz' || is === 'adgeri') { adBitti(is === 'adyaz'); return; }
+      if (is === 'gun') { ui('onay'); GN.bas(); return; }
       if (is === 'adim') { ui('onay'); const m = simdi === 'sonuc' && KR.macSira(); adAc(m && m.bekleyen.length ? m.bekleyen[0] : 0, simdi); return; }
       if (mgMi(simdi) && is.startsWith('mg-')) { mgCihaz = cihaz || null; mgYap(MG.tikla(simdi, od)); return; }
       if (is === 'ana') { ui('geri'); menuCiz('ana', grup); return; } ui('onay'); if (is === 'tek' || is === 'cok' || is === 'gar') { menuCiz(is); return; } if (mgMi(is)) { ekran(is); return; }
@@ -7852,6 +7883,7 @@ SS.Arayuz = {
       return false;
     }
     function guncelle(dt) {
+      if (GN) GN.mac(oyun.durum === 'giris' || oyun.durum === 'oyun' || oyun.durum === 'duraklat');
       if (giden && (gidenSure -= dt) <= 0) { giden.remove(); giden = null; } if (garajSaat > 0) { garajSaat -= dt; kutuBellek = null; }                                // sütunlar kayarken araç pencereleri de kayar
       if (typeof oyun.perdeKapaniyor === 'function' && oyun.perdeKapaniyor()) return;
       if (harBekle > 0 && haritaOldu() && (harBekle -= dt) <= 0) { harBekle = 0; baslat(); return; }                      // perde açıldıktan sonra
@@ -8057,8 +8089,8 @@ SS.Arayuz = {
       const G = tc.createRadialGradient(kx, ky, 0, kx, ky, W2 * 4.4); G.addColorStop(0, K(1, .55)); G.addColorStop(1, K(1, 0)); tc.fillStyle = G; tc.fillRect(kx - W2 * 4.4, ky - W2 * 4.4, W2 * 8.8, W2 * 8.8); tc.restore();
     }
     function gorunumCiz(q, i, dt, tek) {
-      const o = q.oyuncu, a = o.arac, ks = kisi[o.koltuk]; if (!a) return; let gv = gorunumBellek[i]; const u = birim(q.g, q.h, dokMu(o.cihaz)); if (!gv || gv.u !== u) gv = gorunumBellek[i] = { u, kat: {}, teslim: 0, satir: { l: [], ipucu: '', no: 0 }, sure: '', sn: -1, skor: '', sb: NaN, sr: NaN };
-      const W = q.g / u, H = q.h / u, kam = q.kamera || o.kamera, alt = H - 14 - 122, dar = W < 890, dok = tek && dokMu(o.cihaz), ust = dok ? 12 : alt; kutuG.g = q.g; kutuG.h = q.h;
+      const o = q.oyuncu, a = o.arac, ks = kisi[o.koltuk]; if (!a) return; let gv = gorunumBellek[i]; const uzakta = !!(oyun.oda && oyun.oda.uzak(o.cihaz)), dk = uzakta ? oyun.oda.dokunur(o.cihaz) : dokMu(o.cihaz), u = birim(q.g, q.h, dk); if (!gv || gv.u !== u) gv = gorunumBellek[i] = { u, kat: {}, teslim: 0, satir: { l: [], ipucu: '', no: 0 }, sure: '', sn: -1, skor: '', sb: NaN, sr: NaN };
+      const W = q.g / u, H = q.h / u, kam = q.kamera || o.kamera, alt = H - 14 - 122, dar = W < 890, dok = tek && dk, ust = dok ? 12 : alt; kutuG.g = q.g; kutuG.h = q.h;
       tc.save(); tc.setTransform(1, 0, 0, 1, q.x, q.y); tc.beginPath(); tc.rect(0, 0, q.g, q.h); tc.clip();
       const bagli = o.bagli !== false && (!girdi || girdi.durum(o.cihaz).bagli), ayakta = !a.oldu && bagli;
       uyariTara(ks, a); ks.isabet = max(0, ks.isabet - dt); if (ayakta && kam) nisanCiz(q, gv, a, ks, kam, u, dt);
@@ -8132,7 +8164,7 @@ SS.Arayuz = {
       if (telsiz && (telsiz.sure -= dt) <= 0) telsiz = null; if (!telsiz && telsizSira.length) { telsiz = telsizSira.shift(); telsizNo++; }
       for (let i = akis.length - 1; i >= 0; i--) if ((akis[i].sure -= dt) <= 0) { akis.splice(i, 1); akisNo++; }
       for (const k of kisi) if (k.dikkat && (k.dikkatSure -= dt) < -1) k.dikkat = null;
-      for (let i = 0; i < gl.length; i++) gorunumCiz(gl[i], i, dt, gl.length === 1);
+      for (let i = 0; i < gl.length; i++) { const uz = q => !!(oyun.oda && oyun.oda.uzak(q.oyuncu.cihaz)); gorunumCiz(gl[i], i, dt, uz(gl[i]) || gl.reduce((n, q) => n + !uz(q), 0) === 1); }      // davetlinin görünümü kendi ekranını kaplar, kuranınkini bölmez
       const H0 = oyun.seritY || H, G0 = oyun.seritY ? gl.filter(q => q.y < H0) : gl;                                  // online davetlilerin görünümü şeridin altında: bölme çizgisi ve boş göze harita yalnız yerel bölümde
       const k = max(2, round(H0 / 270)); const sut = G0.length > 4 ? 3 : 2, HG = W / sut; let dik = false, yat = false; for (const q of G0) { if (q.x > 4) dik = true; if (q.y > 4) yat = true; }
       if (G0.length === 3 || G0.length === 5) for (let j = 0; j < sut * 2; j++) {      // boş bölme: ortak harita

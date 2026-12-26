@@ -5,6 +5,17 @@
 
 ---
 
+## 2026-12-26 01:32:29 · claude-opus-5-6 · Sürüm 1.5: telefonda online düğmeler, otomatik güncelleme
+
+**Ne yapıldı:** Davet bağlantısıyla telefondan girenlerde görünmeyen çubuk ve ateş düğmeleri düzeldi, göstergeler düğmelerin altında kalmıyor. Yuvarlak çubuk yeniden varsayılan. Kurulu Windows ve Android sürümü yeni sürümü menüde haber verir, istenirse indirip özetini denetleyerek kurar.
+**Nerede:** oyun/, katil.html, paket/, surum.json, README.md
+**Durum:** çalışıyor
+**Sonraki adım:** yok
+**Not:** 1.4 ve öncesi kendini güncellemez, bir kez elle kurulur. Android güncellemesi öykünücüde denendi, gerçek telefonda denenmedi.
+**Kayıt anındaki HEAD:** main @ b475357, çalışma ağacı temiz
+
+---
+
 ## 2026-12-25 20:36:41 · claude-opus-5-6 · Surum 1.4: oyuncu adi, skor siralamasi, canli tablo
 
 **Ne yapıldı:** Kalici oyuncu adi, ada gore skor siralamasi ve mac sirasinda canli skor tablosu (Tab, Share, telefonda kursu dugmesi) eklendi. Web sayfasi kucuk sayfa ve ayri veri dosyasi olarak acilir.

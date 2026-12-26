@@ -15,7 +15,8 @@ Puan biriktir, mağazadan zırh, motor ve silah al, atölyede kendi aracını ku
 | Mac, Linux, öteki bilgisayarlar | [Sekiz-Silindir.html](https://github.com/akinerdem/Sekiz-Silindir/releases/latest/download/Sekiz-Silindir.html) |
 
 - Kurulum yönetici izni istemez, yalnız senin hesabına kurulur. İmzasız olduğu için Windows ilk açılışta uyarır: "Ek bilgi", sonra "Yine de çalıştır".
-- Dosyaların SHA-256 özetleri `surum.json` içindedir.
+- 1.5'ten sonra kurulu oyun yeni sürümü kendisi haber verir: ana menüdeki sarı "Yeni sürüm" düğmesi indirir, özetini denetler, kurar. Sen basmadan hiçbir şey inmez. 1.4 ve öncesinde bu yoktur, bir kez elle kurmak gerekir.
+- Dosyaların SHA-256 özetleri `surum.json` içindedir; güncelleme de bu özetle denetlenir.
 - Online odada herkes oyunu kendi cihazında açıp "Koda Katıl" derse maç kendi ekranında çizilir. Yalnız bağlantıyı açan davetli görüntüyle oynar (en çok beş kişi). Herkesin oyunu aynı sürüm olmalı.
 - Online odada davetliler odayı kurana doğrudan bağlanır, bu yüzden odadakiler teknik olarak birbirinin IP adresini görebilir. Kodu yalnız tanıdığın kişilere ver.
 
